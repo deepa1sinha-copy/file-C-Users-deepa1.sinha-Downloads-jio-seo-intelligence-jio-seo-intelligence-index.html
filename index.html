@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jio SEO Intelligence — Mobile SIM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f8;color:#1e293b;font-size:14px}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+.hdr{background:#003087;color:#fff;padding:1rem 1.5rem}
+.hdr-title{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+.hdr-sub{font-size:.8rem;opacity:.75;margin:.25rem 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{background:rgba(255,255,255,.15);padding:.2rem .55rem;border-radius:999px;font-size:.7rem}
+
+/* Nav */
+.nav{background:#fff;border-bottom:2px solid #e2e8f0;display:flex;overflow-x:auto;position:sticky;top:0;z-index:99;padding:0 1rem}
+.nav-btn{padding:.75rem 1rem;font-size:.8rem;font-weight:500;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.nav-btn.on{color:#003087;border-bottom-color:#003087;font-weight:600}
+.nav-btn:hover:not(.on){color:#1e293b}
+
+/* Layout */
+.tab{display:none;padding:1.25rem;max-width:1400px;margin:0 auto}
+.tab.on{display:block}
+.row{display:grid;gap:1rem;margin-bottom:1rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:900px){.g4,.g6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4,.g6{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.g2,.g3,.g4,.g6{grid-template-columns:1fr}}
+
+/* Cards */
+.card{background:#fff;border-radius:.6rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:.4rem}
+.card-val{font-size:1.8rem;font-weight:700;color:#0f172a;line-height:1}
+.card-sub{font-size:.75rem;color:#64748b;margin-top:.3rem}
+
+/* Verdict */
+.verdict{background:#003087;color:#fff;border-radius:.6rem;padding:.9rem 1.1rem;margin-bottom:1rem;font-size:.85rem;line-height:1.55}
+
+/* Insights */
+.insight{border-radius:.5rem;padding:.8rem 1rem;border-left:3px solid;margin-bottom:.6rem}
+.insight.critical{border-color:#ef4444;background:#fef2f2}
+.insight.warning{border-color:#f59e0b;background:#fffbeb}
+.insight.opportunity{border-color:#3b82f6;background:#eff6ff}
+.insight-type{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.insight.critical .insight-type{color:#ef4444}
+.insight.warning .insight-type{color:#d97706}
+.insight.opportunity .insight-type{color:#3b82f6}
+.insight-title{font-weight:600;font-size:.82rem;margin:.15rem 0}
+.insight-detail{font-size:.78rem;color:#475569;line-height:1.5}
+
+/* Progress */
+.prog-wrap{margin-top:.5rem}
+.prog-label{display:flex;justify-content:space-between;font-size:.72rem;color:#64748b;margin-bottom:.25rem}
+.prog{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;transition:width .4s}
+.blue{background:#3b82f6}.green{background:#22c55e}.amber{background:#f59e0b}.red{background:#ef4444}.teal{background:#0d9488}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;padding:.15rem .5rem;border-radius:999px;font-size:.68rem;font-weight:600;white-space:nowrap}
+.b-red{background:#fee2e2;color:#b91c1c}
+.b-amber{background:#fef3c7;color:#92400e}
+.b-green{background:#dcfce7;color:#166534}
+.b-blue{background:#dbeafe;color:#1d4ed8}
+.b-purple{background:#ede9fe;color:#6d28d9}
+.b-gray{background:#f1f5f9;color:#475569}
+.b-teal{background:#ccfbf1;color:#0f766e}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{text-align:left;padding:.5rem .65rem;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+td{padding:.5rem .65rem;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f8fafc}
+
+/* Section header */
+.sh{margin-bottom:.9rem}
+.sh h2{font-size:1rem;font-weight:700}
+.sh p{font-size:.78rem;color:#64748b;margin-top:.2rem}
+
+/* Actions */
+.action{display:flex;gap:.75rem;padding:.75rem;border-radius:.5rem;border:1px solid #e2e8f0;margin-bottom:.45rem;background:#fff}
+.action-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:.35rem}
+.dot-high{background:#ef4444}.dot-med{background:#f59e0b}.dot-low{background:#94a3b8}
+.action h4{font-size:.82rem;font-weight:600}
+.action p{font-size:.76rem;color:#64748b;margin-top:.15rem}
+.action-meta{display:flex;gap:.4rem;margin-top:.3rem;flex-wrap:wrap}
+
+/* SERP feature status */
+.sf-missed{color:#ef4444}.sf-opportunity{color:#3b82f6}.sf-owned{color:#22c55e}
+
+/* Checks */
+.chk{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem 0;border-bottom:1px solid #f1f5f9;font-size:.8rem}
+.chk:last-child{border:none}
+.chk-icon{flex-shrink:0;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;margin-top:.1rem}
+.pass-icon{background:#dcfce7;color:#166534}.warn-icon{background:#fef3c7;color:#92400e}.fail-icon{background:#fee2e2;color:#b91c1c}
+.chk-signal{font-weight:500;min-width:180px;flex-shrink:0}
+.chk-detail{color:#64748b}
+
+/* Sparkline */
+svg.spark{display:block}
+
+/* Stacked bar */
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:1px}
+.stack-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff}
+
+/* Timeline */
+.tl{border-left:3px solid #003087;padding-left:1.25rem;margin-bottom:1.5rem;position:relative}
+.tl::before{content:'';width:10px;height:10px;background:#003087;border-radius:50%;position:absolute;left:-6.5px;top:.15rem}
+.tl-label{font-weight:700;font-size:.85rem;color:#003087}
+.tl-when{font-size:.72rem;color:#94a3b8;margin:.1rem 0 .5rem}
+.tl-item{font-size:.78rem;color:#475569;padding:.15rem 0}
+.tl-item::before{content:'→ ';color:#cbd5e1}
+
+/* Funnel */
+.funnel{display:flex;gap:.5rem;align-items:stretch}
+.funnel-stage{flex:1;background:#f8fafc;border-radius:.5rem;padding:.75rem;text-align:center;border:1px solid #e2e8f0}
+.funnel-n{font-size:1.5rem;font-weight:700;color:#003087}
+.funnel-lbl{font-size:.7rem;color:#64748b;margin-top:.2rem}
+
+/* CWV */
+.cwv{text-align:center;padding:.75rem}
+.cwv-val{font-size:1.4rem;font-weight:700}
+.cwv-metric{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.cwv-target{font-size:.7rem;color:#94a3b8}
+.good-val{color:#166534}.warn-val{color:#92400e}
+
+/* Score ring (simple CSS) */
+.score-ring{width:72px;height:72px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
+.ring-good{background:#dcfce7;color:#166534}
+.ring-ok{background:#fef3c7;color:#92400e}
+.ring-poor{background:#fee2e2;color:#b91c1c}
+
+/* Breadcrumb */
+.bc{display:flex;gap:.4rem;align-items:center;font-size:.8rem;flex-wrap:wrap}
+.bc-sep{color:#cbd5e1}
+.bc-item{padding:.2rem .5rem;background:#f1f5f9;border-radius:.3rem}
+.bc-item.current{background:#003087;color:#fff}
+
+/* Site tree */
+.tree-node{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .6rem;border-radius:.35rem;font-size:.78rem}
+.tree-parent{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+.tree-this{background:#003087;color:#fff}
+.tree-sibling{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.tree-child{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+
+/* Anchor dist */
+.anch-bar{display:flex;height:22px;border-radius:.35rem;overflow:hidden;margin:.5rem 0}
+
+/* Misc */
+.divider{height:1px;background:#e2e8f0;margin:1rem 0}
+.muted{color:#64748b;font-size:.78rem}
+.bold{font-weight:600}
+.mt05{margin-top:.5rem}
+.mb1{margin-bottom:1rem}
+.flex{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-title">Jio SEO Intelligence</div>
+  <div class="hdr-sub">Mobile SIM · B2B · Informative Landing Page · Generated 16 May 2026</div>
+  <div class="chips">
+    <span class="chip">Brand: Jio</span><span class="chip">B2B · Mobile SIM</span>
+    <span class="chip">Informative</span><span class="chip">All India</span>
+    <span class="chip">Awareness (TOFU)</span><span class="chip">English</span>
+    <span class="chip">Goal: Organic Traffic · Leads</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn on" onclick="show('keywords',this)">Keywords</button>
+  <button class="nav-btn" onclick="show('structure',this)">Site Structure</button>
+  <button class="nav-btn" onclick="show('technical',this)">Technical SEO</button>
+  <button class="nav-btn" onclick="show('content',this)">Content</button>
+  <button class="nav-btn" onclick="show('authority',this)">Authority</button>
+  <button class="nav-btn" onclick="show('launch',this)">Launch</button>
+  <button class="nav-btn" onclick="show('offpage',this)">Off-Page</button>
+</nav>
+
+<!-- ═══════════════ KEYWORDS ═══════════════ -->
+<section id="keywords" class="tab on">
+  <div class="verdict">"mobile sim plans" sits at the commercial-transactional sweet spot — 40K monthly searches with rising trend and clear path to ₹32 CPC traffic.</div>
+
+  <!-- AI Insights -->
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">Trend is rising 18% over 90 days</div><div class="insight-detail">Search volume is climbing — front-load content publish in the next 30 days to capture the lift.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">Question keywords are under-served</div><div class="insight-detail">Competitor pages don't deeply answer "how to" and "which is best" — structured FAQ + comparison block captures PAA boxes.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">High intent diversity in SERP</div><div class="insight-detail">Top 10 results mix informational and transactional — your page must clearly signal commercial intent in title and H1.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">Featured snippet currently held by Airtel</div><div class="insight-detail">A definition-style snippet for "what is mobile sim" is competitor-owned — target a 40-50 word definition block to steal it.</div></div>
+  </div>
+
+  <!-- Primary KW + Metrics -->
+  <div class="row g2 mb1">
+    <div class="card">
+      <div class="card-label">Primary Keyword</div>
+      <div style="font-size:1.1rem;font-weight:700;color:#003087;margin-bottom:.5rem">mobile sim plans</div>
+      <div class="row g3" style="gap:.5rem">
+        <div><div class="muted">Volume</div><div class="bold">40,500</div></div>
+        <div><div class="muted">CPC</div><div class="bold">₹32</div></div>
+        <div><div class="muted">KD Score</div><div class="bold">48/100</div></div>
+        <div><div class="muted">Intent</div><div><span class="badge b-purple">commercial</span></div></div>
+        <div><div class="muted">KD</div><div><span class="badge b-amber">medium</span></div></div>
+        <div><div class="muted">Traffic Pot.</div><div class="bold" style="font-size:.75rem">~12K/mo top 3</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="muted" style="font-size:.75rem">Strong commercial intent with branded modifier; leverages Jio brand authority and matches TOFU funnel stage.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Market Metrics</div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span>Competition</span><span>54%</span></div>
+        <div class="prog"><div class="prog-fill amber" style="width:54%"></div></div>
+      </div>
+      <div class="prog-wrap" style="margin-top:.75rem">
+        <div class="prog-label"><span>Trend (90d)</span><span>+18% ↑</span></div>
+        <div class="prog"><div class="prog-fill green" style="width:68%"></div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row g3" style="gap:.5rem;margin-top:.25rem">
+        <div><div class="muted">CPC Low</div><div class="bold">₹12</div></div>
+        <div><div class="muted">CPC High</div><div class="bold">₹58</div></div>
+        <div><div class="muted">Global Vol.</div><div class="bold">52,000</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="card-label" style="margin-bottom:.5rem">Intent Breakdown</div>
+      <div class="stack">
+        <div class="stack-seg blue" style="width:48%;background:#3b82f6" title="Transactional 48%">48%</div>
+        <div class="stack-seg" style="width:32%;background:#8b5cf6" title="Commercial 32%">32%</div>
+        <div class="stack-seg green" style="width:16%;background:#22c55e" title="Informational 16%">16%</div>
+        <div class="stack-seg" style="width:4%;background:#94a3b8" title="Navigational 4%"></div>
+      </div>
+      <div class="flex mt05" style="font-size:.68rem">
+        <span style="color:#3b82f6">■ Transactional 48%</span>
+        <span style="color:#8b5cf6">■ Commercial 32%</span>
+        <span style="color:#22c55e">■ Informational 16%</span>
+        <span style="color:#94a3b8">■ Nav 4%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyword Groups -->
+  <div class="card mb1">
+    <div class="card-label">Keyword Groups</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Keyword</th><th>Volume</th><th>KD</th><th>Intent</th><th>CPC</th></tr></thead>
+        <tbody id="kw-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g2 mb1">
+    <!-- SERP Features -->
+    <div class="card">
+      <div class="card-label">SERP Features</div>
+      <table>
+        <thead><tr><th>Feature</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Featured snippet</td><td><span class="badge b-red sf-missed">Missed</span></td><td class="muted">Write 40-50w definition block</td></tr>
+          <tr><td>People Also Ask</td><td><span class="badge b-blue">Opportunity</span></td><td class="muted">Add FAQPage schema</td></tr>
+          <tr><td>Sitelinks</td><td><span class="badge b-green">Owned</span></td><td class="muted">Reinforce BreadcrumbList</td></tr>
+          <tr><td>Image pack</td><td><span class="badge b-blue">Opportunity</span></td><td class="muted">Named hero image + alt text</td></tr>
+          <tr><td>Video carousel</td><td><span class="badge b-red">Missed</span></td><td class="muted">YouTube embed + VideoObject schema</td></tr>
+          <tr><td>Shopping/Pricing</td><td><span class="badge b-blue">Opportunity</span></td><td class="muted">Product + Offer schema</td></tr>
+          <tr><td>Knowledge panel</td><td><span class="badge b-green">Owned</span></td><td class="muted">Entity well-established</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Trending -->
+    <div class="card">
+      <div class="card-label">Trending Keywords</div>
+      <table>
+        <thead><tr><th>Keyword</th><th>Delta</th><th>Volume</th></tr></thead>
+        <tbody>
+          <tr><td>unlimited 5g recharge</td><td><span class="badge b-green">+312%</span></td><td>18.2K</td></tr>
+          <tr><td>mobile sim annual plan</td><td><span class="badge b-green">+184%</span></td><td>9.4K</td></tr>
+          <tr><td>true unlimited plan</td><td><span class="badge b-green">+127%</span></td><td>12.8K</td></tr>
+          <tr><td>mobile sim cricket pack</td><td><span class="badge b-green">+98%</span></td><td>5.6K</td></tr>
+          <tr><td>jio bharat mobile sim</td><td><span class="badge b-green">+76%</span></td><td>3.2K</td></tr>
+          <tr><td>mobile sim esim activation</td><td><span class="badge b-green">+64%</span></td><td>7.1K</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Competitor Gaps -->
+  <div class="card mb1">
+    <div class="card-label">Competitor Keyword Gaps</div>
+    <table>
+      <thead><tr><th>Keyword</th><th>Competitor</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>mobile sim symmetric speed</td><td><span class="badge b-red">Airtel</span></td><td class="muted">Competitor ranks #2 with speed-focused page; Jio has no parallel landing.</td></tr>
+        <tr><td>mobile sim family share plan</td><td><span class="badge b-purple">Vi</span></td><td class="muted">Vi captures family-share intent; Jio mentions but does not target.</td></tr>
+        <tr><td>mobile sim corporate plan</td><td><span class="badge b-red">Airtel</span></td><td class="muted">Enterprise/SMB query — competitor has product-specific page.</td></tr>
+        <tr><td>mobile sim senior citizen plan</td><td><span class="badge b-gray">BSNL</span></td><td class="muted">Underserved segment; BSNL ranks despite weak content. Easy displacement.</td></tr>
+        <tr><td>mobile sim student discount</td><td><span class="badge b-purple">Vi</span></td><td class="muted">Education-segment query owned by Vi student bundle page.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Top Actions -->
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="kw-actions"></div>
+</section>
+
+<!-- ═══════════════ SITE STRUCTURE ═══════════════ -->
+<section id="structure" class="tab">
+  <div class="verdict">Place Mobile SIM informative at /mobile-sim/plans — depth 2, keyword-rich, and natural sibling to existing B2B pages.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">URL depth is optimal at 2</div><div class="insight-detail">Depth ≤3 retains full PageRank flow from homepage; this URL sits at depth 2, ideal for commercial pages.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">Only 2 inbound internal links planned</div><div class="insight-detail">Aim for 4-6 contextual inbound links from the parent hub, sibling pages, and topical clusters before launch.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">BreadcrumbList schema not yet present</div><div class="insight-detail">Adding it surfaces sitelinks for branded queries and improves crawl signal clarity.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">No 301 redirect from legacy URL</div><div class="insight-detail">Legacy /mobile-sim-old still resolves and dilutes link equity — set up a 301 to https://www.jio.com/mobile-sim/plans before launch.</div></div>
+  </div>
+
+  <div class="row g2 mb1">
+    <!-- URL Analysis -->
+    <div class="card">
+      <div class="card-label">URL Analysis</div>
+      <div style="font-family:monospace;font-size:.82rem;background:#f8fafc;padding:.6rem .8rem;border-radius:.4rem;border:1px solid #e2e8f0;margin-bottom:.75rem;word-break:break-all">https://www.jio.com/mobile-sim/plans</div>
+      <div class="row g3" style="gap:.5rem;margin-bottom:.75rem">
+        <div><div class="muted">Depth</div><div class="bold">2</div></div>
+        <div><div class="muted">Length</div><div class="bold">36 chars</div></div>
+        <div><div class="muted">Readability</div><div><span class="badge b-green">Excellent</span></div></div>
+        <div><div class="muted">Has Keyword</div><div><span class="badge b-green">Yes</span></div></div>
+        <div><div class="muted">Sitemap Priority</div><div class="bold">0.9</div></div>
+        <div><div class="muted">Changefreq</div><div class="bold">Weekly</div></div>
+      </div>
+      <div class="card-label">Breadcrumb</div>
+      <div class="bc">
+        <span class="bc-item">Home</span><span class="bc-sep">›</span>
+        <span class="bc-item">B2B</span><span class="bc-sep">›</span>
+        <span class="bc-item">Mobile SIM</span><span class="bc-sep">›</span>
+        <span class="bc-item current">Plans</span>
+      </div>
+    </div>
+
+    <!-- Site Tree -->
+    <div class="card">
+      <div class="card-label">Site Tree</div>
+      <div style="margin-bottom:.6rem">
+        <div class="muted mb05" style="margin-bottom:.3rem">Parent</div>
+        <span class="tree-node tree-parent">B2B hub · /b2b</span>
+      </div>
+      <div style="margin-bottom:.6rem">
+        <div class="muted" style="margin-bottom:.3rem">This page</div>
+        <span class="tree-node tree-this">Mobile SIM plans · /mobile-sim/plans</span>
+      </div>
+      <div style="margin-bottom:.6rem">
+        <div class="muted" style="margin-bottom:.3rem">Siblings</div>
+        <div class="flex" style="flex-wrap:wrap;gap:.3rem">
+          <span class="tree-node tree-sibling">/mobile-sim</span>
+          <span class="tree-node tree-sibling">/mobile-sim/offers</span>
+          <span class="tree-node tree-sibling">/help/mobile-sim</span>
+        </div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:.3rem">Children (to create)</div>
+        <div class="flex" style="flex-wrap:wrap;gap:.3rem">
+          <span class="tree-node tree-child">/plans/prepaid</span>
+          <span class="tree-node tree-child">/plans/postpaid</span>
+          <span class="tree-node tree-child">/plans/annual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Internal Links -->
+  <div class="row g2 mb1">
+    <div class="card">
+      <div class="card-label">Internal Links → This Page</div>
+      <table>
+        <thead><tr><th>From page</th><th>Anchor text</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td>jio.com homepage</td><td class="muted">Mobile SIM plans</td><td><span class="badge b-green">strong</span></td></tr>
+          <tr><td>Mobile SIM overview</td><td class="muted">View pricing</td><td><span class="badge b-green">strong</span></td></tr>
+          <tr><td>B2B hub</td><td class="muted">Compare Mobile SIM plans</td><td><span class="badge b-blue">moderate</span></td></tr>
+          <tr><td>Compare plans tool</td><td class="muted">Compare Mobile SIM</td><td><span class="badge b-blue">moderate</span></td></tr>
+          <tr><td>Help &amp; support</td><td class="muted">Mobile SIM pricing FAQ</td><td><span class="badge b-gray">weak</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label">Internal Links From This Page →</div>
+      <table>
+        <thead><tr><th>To page</th><th>Anchor text</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td>Prepaid plans</td><td class="muted">See prepaid options</td><td><span class="badge b-green">strong</span></td></tr>
+          <tr><td>Postpaid plans</td><td class="muted">See postpaid options</td><td><span class="badge b-green">strong</span></td></tr>
+          <tr><td>Coverage checker</td><td class="muted">Check availability in your pincode</td><td><span class="badge b-blue">moderate</span></td></tr>
+          <tr><td>FAQ</td><td class="muted">Mobile SIM FAQs</td><td><span class="badge b-blue">moderate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Indexing Plan -->
+  <div class="card mb1">
+    <div class="card-label">Indexing Plan</div>
+    <div style="counter-reset:step">
+      <div style="display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid #f1f5f9"><div style="width:22px;height:22px;border-radius:50%;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">1</div><div><div class="bold" style="font-size:.82rem">Submit URL via GSC URL Inspection</div><div class="muted">Use Inspect URL → Request Indexing immediately after publish.</div></div></div>
+      <div style="display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid #f1f5f9"><div style="width:22px;height:22px;border-radius:50%;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">2</div><div><div class="bold" style="font-size:.82rem">Add to XML sitemap and resubmit</div><div class="muted">Priority 0.9, changefreq weekly, lastmod timestamp; resubmit in GSC.</div></div></div>
+      <div style="display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid #f1f5f9"><div style="width:22px;height:22px;border-radius:50%;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">3</div><div><div class="bold" style="font-size:.82rem">Build initial internal links</div><div class="muted">4-6 contextual links from parent hub and siblings within 72h of publish.</div></div></div>
+      <div style="display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid #f1f5f9"><div style="width:22px;height:22px;border-radius:50%;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">4</div><div><div class="bold" style="font-size:.82rem">Verify Rich Results Test</div><div class="muted">Test BreadcrumbList + Product + FAQPage schema before public indexing.</div></div></div>
+      <div style="display:flex;gap:.75rem;padding:.6rem 0"><div style="width:22px;height:22px;border-radius:50%;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">5</div><div><div class="bold" style="font-size:.82rem">Set up GSC Performance report filter</div><div class="muted">Monitor impressions and CTR daily for 14 days post-launch.</div></div></div>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="str-actions"></div>
+</section>
+
+<!-- ═══════════════ TECHNICAL SEO ═══════════════ -->
+<section id="technical" class="tab">
+  <div class="verdict">Mobile SIM has a solid technical foundation, but image compression and structured data gaps are blocking rich-snippet eligibility.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">Hero image is 480 KB PNG</div><div class="insight-detail">Compressing to AVIF (&lt;120 KB) would drop mobile LCP by ~600ms on 4G — the single biggest Core Web Vitals win available.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">Product schema missing offer details</div><div class="insight-detail">Add price, availability, priceValidUntil and aggregateRating to unlock SERP rich snippets for ratings and pricing.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">BreadcrumbList schema not detected</div><div class="insight-detail">30 minutes of work surfaces sitelinks for branded queries; lifts CTR by ~12% on average.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">INP is comfortably under 200ms</div><div class="insight-detail">Headroom to add interactive elements (price calculator, plan comparator) without hurting Core Web Vitals.</div></div>
+  </div>
+
+  <!-- Scores + Page Speed -->
+  <div class="row g4 mb1">
+    <div class="card" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem">
+      <div class="card-label">Health Score</div>
+      <div class="score-ring ring-ok">76</div>
+      <div class="badge b-green" style="font-size:.65rem">+8 vs last audit</div>
+    </div>
+    <div class="card"><div class="card-label">Issues</div>
+      <div style="margin:.25rem 0"><span class="badge b-red">3 Errors</span></div>
+      <div style="margin:.25rem 0"><span class="badge b-amber">12 Warnings</span></div>
+      <div style="margin:.25rem 0"><span class="badge b-gray">8 Notices</span></div>
+    </div>
+    <div class="card"><div class="card-label">Page Speed</div>
+      <div class="row g2" style="gap:.35rem;margin-top:.25rem">
+        <div><div class="muted">Mobile</div><div class="bold" style="color:#d97706">72</div></div>
+        <div><div class="muted">Desktop</div><div class="bold" style="color:#166534">89</div></div>
+        <div><div class="muted">TTFB</div><div class="bold">320ms</div></div>
+        <div><div class="muted">FCP</div><div class="bold">1.4s</div></div>
+        <div><div class="muted">TTI</div><div class="bold">3.2s</div></div>
+        <div><div class="muted">TBT</div><div class="bold">240ms</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-label">Structured Data</div>
+      <div class="score-ring ring-poor" style="margin:.25rem auto">65</div>
+      <div class="muted" style="text-align:center;font-size:.72rem;margin-top:.25rem">2 schema types missing</div>
+    </div>
+  </div>
+
+  <!-- CWV -->
+  <div class="card mb1">
+    <div class="card-label">Core Web Vitals</div>
+    <div class="row g3">
+      <div class="cwv">
+        <div class="cwv-metric">LCP</div>
+        <div class="cwv-val warn-val">2.8s</div>
+        <div class="cwv-target">Target: &lt; 2.5s</div>
+        <div style="margin:.5rem 0"><span class="badge b-amber">Needs Improvement</span></div>
+        <div class="prog"><div class="prog-fill amber" style="width:55%"></div></div>
+        <div class="muted mt05" style="font-size:.72rem">Preload hero image; serve AVIF/WebP with srcset.</div>
+      </div>
+      <div class="cwv">
+        <div class="cwv-metric">INP</div>
+        <div class="cwv-val good-val">180ms</div>
+        <div class="cwv-target">Target: &lt; 200ms</div>
+        <div style="margin:.5rem 0"><span class="badge b-green">Good</span></div>
+        <div class="prog"><div class="prog-fill green" style="width:88%"></div></div>
+        <div class="muted mt05" style="font-size:.72rem">Defer non-critical JS; break up long tasks.</div>
+      </div>
+      <div class="cwv">
+        <div class="cwv-metric">CLS</div>
+        <div class="cwv-val good-val">0.08</div>
+        <div class="cwv-target">Target: &lt; 0.1</div>
+        <div style="margin:.5rem 0"><span class="badge b-green">Good</span></div>
+        <div class="prog"><div class="prog-fill green" style="width:92%"></div></div>
+        <div class="muted mt05" style="font-size:.72rem">Reserve space for images via width/height attrs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checks -->
+  <div class="row g3 mb1">
+    <div class="card">
+      <div class="card-label">Crawlability <span class="badge b-green" style="margin-left:.4rem">88</span></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">robots.txt present</span><div class="chk-detail">No disallow rules block this page.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">XML sitemap reachable</span><div class="chk-detail">/sitemap.xml returns 200 with lastmod.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Crawl budget healthy</span><div class="chk-detail">4,200 pages/day by Googlebot; no spikes.</div></div></div>
+      <div class="chk"><div class="chk-icon warn-icon">!</div><div><span class="chk-signal">Orphaned page risk</span><div class="chk-detail">Only 2 internal links point here.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">No crawl errors</span><div class="chk-detail">Zero 5xx, DNS, or robots errors (7d).</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Indexability <span class="badge b-green" style="margin-left:.4rem">84</span></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Canonical tag present</span><div class="chk-detail">Self-referencing canonical set.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Meta robots: index,follow</span><div class="chk-detail">No noindex or nofollow directives.</div></div></div>
+      <div class="chk"><div class="chk-icon warn-icon">!</div><div><span class="chk-signal">hreflang missing</span><div class="chk-detail">Hindi variant at /hi/ needs hreflang.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Duplicate content</span><div class="chk-detail">No near-duplicates via parameters.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Page indexed in GSC</span><div class="chk-detail">Indexed within 36h of last publish.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Mobile Usability <span class="badge b-green" style="margin-left:.4rem">91</span></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Viewport configured</span><div class="chk-detail">width=device-width, initial-scale=1</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Tap targets ≥ 48×48</span><div class="chk-detail">All CTAs meet minimum touch target size.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">Text legibility</span><div class="chk-detail">Body copy 14px+; no horizontal scroll.</div></div></div>
+      <div class="chk"><div class="chk-icon warn-icon">!</div><div><span class="chk-signal">Mobile LCP</span><div class="chk-detail">2.8s — above the 2.5s good threshold.</div></div></div>
+      <div class="chk"><div class="chk-icon pass-icon">✓</div><div><span class="chk-signal">PWA manifest</span><div class="chk-detail">Offline shell loads in &lt;1s.</div></div></div>
+    </div>
+  </div>
+
+  <!-- Structured Data -->
+  <div class="card mb1">
+    <div class="card-label">Structured Data Status</div>
+    <div class="row g3">
+      <div style="text-align:center;padding:.5rem"><div class="badge b-green" style="margin-bottom:.3rem">Present</div><div class="bold" style="font-size:.85rem">Product</div><div class="muted">Primary schema type</div></div>
+      <div style="text-align:center;padding:.5rem"><div class="badge b-red" style="margin-bottom:.3rem">Missing</div><div class="bold" style="font-size:.85rem">BreadcrumbList</div><div class="muted">Surfaces sitelinks</div></div>
+      <div style="text-align:center;padding:.5rem"><div class="badge b-red" style="margin-bottom:.3rem">Missing</div><div class="bold" style="font-size:.85rem">FAQPage</div><div class="muted">FAQ rich result</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-label">Validation Issues</div>
+    <div class="chk"><div class="chk-icon warn-icon">!</div><div><span class="chk-signal">Product.aggregateRating</span><div class="chk-detail">reviewCount &gt; 10,000 with no Review schema references — Google may flag as unverified.</div></div></div>
+    <div class="chk"><div class="chk-icon warn-icon">!</div><div><span class="chk-signal">Offer.priceValidUntil</span><div class="chk-detail">Missing — Google may downgrade snippet eligibility for time-sensitive offers.</div></div></div>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="tech-actions"></div>
+</section>
+
+<!-- ═══════════════ CONTENT ═══════════════ -->
+<section id="content" class="tab">
+  <div class="verdict">This page can hit 84/100 content score with one comparison section, 4 missing NLP terms, and FAQ schema — currently 68/100.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">Add comparison section → +12 content score points</div><div class="insight-detail">Top-ranking pages all include a "vs Airtel/Vi" block. Captures comparison-intent SERP.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">Reading grade 11.2 — too dense</div><div class="insight-detail">All India index closer to grade 8. Shorten sentences (avg 24 → 16 words) and use more bullet lists.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">4 must-have NLP terms missing</div><div class="insight-detail">"True unlimited", "validity", "5G recharge", and "JioCinema" are in 8/10 top results but absent here.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">Expand FAQ to 8 questions</div><div class="insight-detail">Currently 4 — top pages average 7. Add 4 PAA-aligned questions for FAQ rich result eligibility.</div></div>
+  </div>
+
+  <!-- Scores -->
+  <div class="row g4 mb1">
+    <div class="card" style="text-align:center">
+      <div class="card-label">Content Score</div>
+      <div class="score-ring ring-ok" style="margin:.25rem auto">68</div>
+      <div class="muted mt05">Target: <strong>84</strong> (+16)</div>
+      <div class="prog" style="margin-top:.5rem"><div class="prog-fill amber" style="width:68%"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Word Count</div>
+      <div class="bold" style="font-size:1.1rem">1,200–1,800</div>
+      <div class="muted mt05">Competitor avg: <strong>1,450</strong></div>
+      <div class="muted">Optimal range for depth + mobile readability</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Readability</div>
+      <div class="row g2" style="gap:.35rem;margin-top:.25rem">
+        <div><div class="muted">Flesch</div><div class="bold">62</div></div>
+        <div><div class="muted">Grade</div><div class="bold" style="color:#d97706">11</div></div>
+        <div><div class="muted">Target</div><div class="bold" style="color:#166534">8</div></div>
+        <div><div class="muted">Passive voice</div><div class="bold">14%</div></div>
+        <div><div class="muted">Read time</div><div class="bold">6-9 min</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Tone &amp; Style</div>
+      <div class="bold mt05">Confident, 2nd-person</div>
+      <div class="muted" style="margin-top:.3rem;font-size:.75rem">UK English · Indian ₹ format · No superlatives · Sentence case headlines</div>
+    </div>
+  </div>
+
+  <!-- Meta Variants -->
+  <div class="card mb1">
+    <div class="card-label">Meta Title &amp; Description Variants</div>
+    <div id="meta-variants"></div>
+  </div>
+
+  <!-- Content Outline -->
+  <div class="card mb1">
+    <div class="card-label">Recommended Content Outline</div>
+    <div style="font-size:.85rem;font-weight:700;color:#003087;margin-bottom:.6rem">H1: Find the right Mobile SIM plan for your home</div>
+    <div id="outline"></div>
+  </div>
+
+  <!-- NLP Terms -->
+  <div class="row g2 mb1">
+    <div class="card">
+      <div class="card-label">Must-Have NLP Terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Frequency</th><th>Importance</th></tr></thead>
+        <tbody>
+          <tr><td>validity</td><td>5-7×</td><td><span class="badge b-red">high</span></td></tr>
+          <tr><td>unlimited data</td><td>4-6×</td><td><span class="badge b-red">high</span></td></tr>
+          <tr><td>5G recharge</td><td>3-5×</td><td><span class="badge b-red">high</span></td></tr>
+          <tr><td>true unlimited</td><td>2-4×</td><td><span class="badge b-red">high</span></td></tr>
+          <tr><td>symmetric speed</td><td>2-3×</td><td><span class="badge b-red">high</span></td></tr>
+          <tr><td>JioCinema</td><td>2-3×</td><td><span class="badge b-amber">med</span></td></tr>
+          <tr><td>JioSaavn</td><td>1-2×</td><td><span class="badge b-amber">med</span></td></tr>
+          <tr><td>OTT bundle</td><td>2-3×</td><td><span class="badge b-amber">med</span></td></tr>
+          <tr><td>priority 5G</td><td>1-2×</td><td><span class="badge b-amber">med</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label">Topic Model Coverage</div>
+      <div id="topic-model"></div>
+    </div>
+  </div>
+
+  <!-- FAQs -->
+  <div class="card mb1">
+    <div class="card-label">FAQ — Schema-Ready (8 Q&amp;As)</div>
+    <div id="faqs"></div>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="cnt-actions"></div>
+</section>
+
+<!-- ═══════════════ AUTHORITY ═══════════════ -->
+<section id="authority" class="tab">
+  <div class="verdict">jio.com carries DR 78 / DA 73 / TF 54 — top-tier Indian domain — but this page captures only ~6% of that authority. Targeted link-building can lift product-page DR by 10-15 points in 90 days.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">TF/CF ratio healthy at 0.84</div><div class="insight-detail">Above 0.5 indicates trusted backlinks. Lean into .gov.in, .edu.in, and tier-1 publications to push past 0.9.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">Anchor diversity skews 62% branded</div><div class="insight-detail">Target 35-50% branded + 30-40% partial-match. Run 90-day exact + partial-match outreach to balance.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">3 toxic links from PBN-style domains</div><div class="insight-detail">Disavow now before they trip Google's spam algo — see toxic-links section below.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">14 HARO queries match this week</div><div class="insight-detail">Forbes India, ET, LiveMint, YourStory — capture 3-5 placements for high-DA dofollow links.</div></div>
+  </div>
+
+  <!-- Authority Scores -->
+  <div class="row g6 mb1">
+    <div class="card" style="text-align:center"><div class="card-label">Domain Rating</div><div class="card-val">78</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Domain Authority</div><div class="card-val">73</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Trust Flow</div><div class="card-val">54</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Citation Flow</div><div class="card-val">64</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Authority Score</div><div class="card-val">71</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Spam Score</div><div class="card-val" style="color:#166534">3%</div></div>
+  </div>
+
+  <!-- Backlink Metrics -->
+  <div class="row g4 mb1">
+    <div class="card" style="text-align:center"><div class="card-label">Total Backlinks</div><div class="card-val">2.4M</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Referring Domains</div><div class="card-val">18.6K</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">New RDs (30d)</div><div class="card-val" style="color:#166534">+412</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Dofollow %</div><div class="card-val">68%</div></div>
+  </div>
+
+  <!-- Anchor Distribution -->
+  <div class="card mb1">
+    <div class="card-label">Anchor Text Distribution</div>
+    <div class="anch-bar">
+      <div style="width:62%;background:#003087;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:600">Branded 62%</div>
+      <div style="width:18%;background:#8b5cf6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:600">Partial 18%</div>
+      <div style="width:9%;background:#94a3b8;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem">Generic 9%</div>
+      <div style="width:8%;background:#3b82f6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem">Exact 8%</div>
+      <div style="width:3%;background:#e2e8f0"></div>
+    </div>
+    <div class="flex mt05" style="font-size:.7rem">
+      <span style="color:#003087">■ Branded 62% (target 45-60%)</span>
+      <span style="color:#8b5cf6">■ Partial 18% (target 30-40%)</span>
+      <span style="color:#3b82f6">■ Exact 8% (target 20-30%)</span>
+      <span style="color:#94a3b8">■ Generic 9%</span>
+    </div>
+  </div>
+
+  <!-- EEAT -->
+  <div class="card mb1">
+    <div class="card-label">E-E-A-T Signals</div>
+    <div class="row g4">
+      <div>
+        <div class="flex" style="margin-bottom:.4rem"><span class="bold">Experience</span><span class="badge b-amber" style="margin-left:.5rem">62 · Moderate</span></div>
+        <div class="prog"><div class="prog-fill amber" style="width:62%"></div></div>
+        <div class="muted mt05" style="font-size:.75rem">Add real customer stories with names, cities, and video testimonials above the FAQ.</div>
+      </div>
+      <div>
+        <div class="flex" style="margin-bottom:.4rem"><span class="bold">Expertise</span><span class="badge b-amber" style="margin-left:.5rem">74 · Moderate</span></div>
+        <div class="prog"><div class="prog-fill amber" style="width:74%"></div></div>
+        <div class="muted mt05" style="font-size:.75rem">Add author/reviewer byline with engineering credentials and LinkedIn profile.</div>
+      </div>
+      <div>
+        <div class="flex" style="margin-bottom:.4rem"><span class="bold">Authoritativeness</span><span class="badge b-green" style="margin-left:.5rem">85 · Strong</span></div>
+        <div class="prog"><div class="prog-fill green" style="width:85%"></div></div>
+        <div class="muted mt05" style="font-size:.75rem">Cite independent sources — TRAI speed data, Ookla rankings, opensignal reports.</div>
+      </div>
+      <div>
+        <div class="flex" style="margin-bottom:.4rem"><span class="bold">Trustworthiness</span><span class="badge b-green" style="margin-left:.5rem">81 · Strong</span></div>
+        <div class="prog"><div class="prog-fill green" style="width:81%"></div></div>
+        <div class="muted mt05" style="font-size:.75rem">Add TRAI compliance badge, refund/cancellation policy summary, and privacy statement.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toxic Links -->
+  <div class="card mb1">
+    <div class="card-label">Toxic Links</div>
+    <table>
+      <thead><tr><th>Domain</th><th>Reason</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>cheap-recharge-coupons.in</td><td class="muted">PBN-style domain; TF 2 / CF 28; high spam score.</td><td><span class="badge b-red">Disavow</span></td></tr>
+        <tr><td>mobile-plans-info.xyz</td><td class="muted">Auto-generated; 0 referring domains; bot content.</td><td><span class="badge b-red">Disavow</span></td></tr>
+        <tr><td>best-recharge-online.tk</td><td class="muted">Free TLD; suspicious anchor "buy jio recharge cheap".</td><td><span class="badge b-red">Disavow</span></td></tr>
+        <tr><td>shopping-deals-india.in</td><td class="muted">Borderline coupon aggregator; watch 60 days.</td><td><span class="badge b-amber">Monitor</span></td></tr>
+        <tr><td>desi-tech-reviews.com</td><td class="muted">Low DR but original content. Manual review needed.</td><td><span class="badge b-gray">Review</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="auth-actions"></div>
+</section>
+
+<!-- ═══════════════ LAUNCH ═══════════════ -->
+<section id="launch" class="tab">
+  <div class="verdict">Launch pipeline has 32 prospects across tier-1 Indian press, podcasts, and HARO queries — 4 placements expected within 30 days.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">14 HARO queries match this week</div><div class="insight-detail">Forbes India, ET, LiveMint and YourStory — pitch within 48-72h windows for high-DA dofollow links.</div></div>
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">8 Indian tech YouTubers have 80%+ topical fit</div><div class="insight-detail">Sponsored video + dofollow description link ~₹15-25K each. ROI 3-4× vs press placements.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">No backlink monitoring configured</div><div class="insight-detail">Set up Ahrefs Alerts + Linkody before launch — you cannot defend gains without baseline + monitoring.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">Email templates not localized</div><div class="insight-detail">Indian journalists respond 2.4× better to templates referencing TRAI data and regional context.</div></div>
+  </div>
+
+  <!-- Launch Readiness -->
+  <div class="row g4 mb1">
+    <div class="card" style="text-align:center"><div class="card-label">Launch Readiness</div><div class="score-ring ring-ok" style="margin:.25rem auto">74</div><div class="badge b-amber mt05">Caution</div></div>
+    <div class="card"><div class="card-label">Pipeline Status</div>
+      <div class="muted mt05"><span class="bold" style="color:#003087">18</span> / 32 prospects ready</div>
+      <div class="muted mt05"><span class="badge b-red">1 Blocker</span> monitoring setup</div>
+      <div class="muted mt05"><span class="badge b-amber">5 Warnings</span> template localisation</div>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <div class="card-label">Outreach Pipeline</div>
+      <div class="funnel">
+        <div class="funnel-stage"><div class="funnel-n">32</div><div class="funnel-lbl">Identified</div></div>
+        <div class="funnel-stage"><div class="funnel-n">18</div><div class="funnel-lbl">Contacted</div></div>
+        <div class="funnel-stage"><div class="funnel-n">7</div><div class="funnel-lbl">Replied</div></div>
+        <div class="funnel-stage"><div class="funnel-n" style="color:#166534">4</div><div class="funnel-lbl">Placed</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prospects + HARO -->
+  <div class="row g2 mb1">
+    <div class="card">
+      <div class="card-label">Media Prospects</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Outlet</th><th>Auth</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Manish Singh</td><td>TechCrunch India</td><td>91</td><td><span class="badge b-green">Placed</span></td></tr>
+            <tr><td>Surabhi Agarwal</td><td>Economic Times</td><td>88</td><td><span class="badge b-blue">Replied</span></td></tr>
+            <tr><td>Beerud Sheth</td><td>YourStory</td><td>78</td><td><span class="badge b-blue">Replied</span></td></tr>
+            <tr><td>Mansi Taneja</td><td>LiveMint</td><td>85</td><td><span class="badge b-amber">Contacted</span></td></tr>
+            <tr><td>Karan Bajaj</td><td>Gadgets360</td><td>78</td><td><span class="badge b-amber">Contacted</span></td></tr>
+            <tr><td>Pratik Bhakta</td><td>Forbes India</td><td>84</td><td><span class="badge b-amber">Contacted</span></td></tr>
+            <tr><td>Nikhil Pahwa</td><td>MediaNama</td><td>74</td><td><span class="badge b-gray">To-do</span></td></tr>
+            <tr><td>Aditya Kalra</td><td>Reuters India</td><td>94</td><td><span class="badge b-gray">To-do</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">HARO / Connectively Queries</div>
+      <table>
+        <thead><tr><th>Query</th><th>Outlet</th><th>Deadline</th></tr></thead>
+        <tbody>
+          <tr><td>India 5G rollout analyst sources</td><td>Forbes India</td><td><span class="badge b-red">48h</span></td></tr>
+          <tr><td>Best broadband for WFH 2026</td><td>Economic Times</td><td><span class="badge b-amber">4d</span></td></tr>
+          <tr><td>Gig economy connectivity</td><td>LiveMint</td><td><span class="badge b-amber">6d</span></td></tr>
+          <tr><td>Telecom CFO Q4 2025 margins</td><td>Bloomberg India</td><td><span class="badge b-red">72h</span></td></tr>
+          <tr><td>Tier-2/3 5G adoption case study</td><td>YourStory</td><td><span class="badge b-amber">5d</span></td></tr>
+          <tr><td>Senior-citizen broadband</td><td>The Hindu</td><td><span class="badge b-gray">2 weeks</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Influencers -->
+  <div class="card mb1">
+    <div class="card-label">Influencers</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Platform</th><th>Followers</th><th>Engagement</th><th>Topic Fit</th></tr></thead>
+        <tbody>
+          <tr><td>Geeky Ranjit</td><td>YouTube</td><td>2.4M</td><td>4.2%</td><td><span class="badge b-green">92</span></td></tr>
+          <tr><td>Trakin Tech</td><td>YouTube</td><td>8.6M</td><td>3.1%</td><td><span class="badge b-green">88</span></td></tr>
+          <tr><td>Tech Burner</td><td>YouTube</td><td>10.2M</td><td>5.4%</td><td><span class="badge b-green">78</span></td></tr>
+          <tr><td>Pranesh Prakash</td><td>Twitter</td><td>94K</td><td>2.8%</td><td><span class="badge b-green">95</span></td></tr>
+          <tr><td>Karan Saini</td><td>Twitter</td><td>58K</td><td>4.6%</td><td><span class="badge b-green">84</span></td></tr>
+          <tr><td>Akhil Vaani</td><td>LinkedIn</td><td>124K</td><td>3.4%</td><td><span class="badge b-blue">80</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card mb1">
+    <div class="card-label">Launch Timeline</div>
+    <div class="row g2">
+      <div>
+        <div class="tl"><div class="tl-label">Day 1 · Launch</div><div class="tl-when">T+0</div>
+          <div class="tl-item">Publish page + request indexing in GSC</div>
+          <div class="tl-item">Push press release via PRNewswire + Reliance comms</div>
+          <div class="tl-item">Activate WhatsApp Channel announcement (8.5M)</div>
+          <div class="tl-item">Email tier-1 press list with embargoed data</div>
+        </div>
+        <div class="tl"><div class="tl-label">Week 1 · Amplify</div><div class="tl-when">T+1 to T+7</div>
+          <div class="tl-item">Pitch all 14 open HARO/Connectively queries</div>
+          <div class="tl-item">LinkedIn leadership post + employee advocacy push</div>
+          <div class="tl-item">@JioOfficial Twitter thread + pin</div>
+          <div class="tl-item">Influencer outreach to 8 tier-1 YouTubers</div>
+        </div>
+      </div>
+      <div>
+        <div class="tl"><div class="tl-label">Month 1 · Pipeline</div><div class="tl-when">T+8 to T+30</div>
+          <div class="tl-item">YouTube sponsored reviews go live (3-4 creators)</div>
+          <div class="tl-item">Podcast appearances (Paisa Vaisa, The Ken, YourStory)</div>
+          <div class="tl-item">Reddit r/india verified AMA with Jio product lead</div>
+          <div class="tl-item">Backlink velocity review + adjust if &lt; 50 new RDs</div>
+        </div>
+        <div class="tl"><div class="tl-label">Quarter 1 · Compound</div><div class="tl-when">T+31 to T+90</div>
+          <div class="tl-item">Guest posts on 5 tier-1 publications</div>
+          <div class="tl-item">Long-tail content rollout + internal linking refresh</div>
+          <div class="tl-item">3 influencer ambassadors signed</div>
+          <div class="tl-item">Quarterly toxic-link disavow audit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="card mb1">
+    <div class="card-label">KPIs &amp; Alert Thresholds</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Baseline</th><th>Target</th><th>Alert if below</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>New referring domains</td><td>0</td><td>150 in 90d</td><td>&lt; 50 by Day 60</td><td><span class="badge b-red">P0</span></td></tr>
+          <tr><td>High-DR links (DR 70+)</td><td>0</td><td>15 in 90d</td><td>&lt; 5 by Day 60</td><td><span class="badge b-red">P0</span></td></tr>
+          <tr><td>Tier-1 press placements</td><td>0</td><td>8 in 30d</td><td>&lt; 3 by Day 21</td><td><span class="badge b-red">P0</span></td></tr>
+          <tr><td>HARO response rate</td><td>0%</td><td>&gt; 25%</td><td>&lt; 15%</td><td><span class="badge b-amber">P1</span></td></tr>
+          <tr><td>Brand mention volume</td><td>48.6K/mo</td><td>&gt; 65K/mo</td><td>&lt; 50K/mo</td><td><span class="badge b-amber">P1</span></td></tr>
+          <tr><td>Positive sentiment share</td><td>62%</td><td>≥ 68%</td><td>&lt; 55%</td><td><span class="badge b-amber">P1</span></td></tr>
+          <tr><td>Influencer-driven traffic</td><td>0</td><td>&gt; 25K visits in 90d</td><td>&lt; 8K by Day 60</td><td><span class="badge b-gray">P2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="lnch-actions"></div>
+</section>
+
+<!-- ═══════════════ OFF-PAGE ═══════════════ -->
+<section id="offpage" class="tab">
+  <div class="verdict">Backlink profile is healthy (DR 78, 2.4M backlinks) — link velocity rising +18% MoM, but 3 toxic links and 12 lost RDs in 30 days need action.</div>
+
+  <div class="row g2 mb1">
+    <div class="insight opportunity"><div class="insight-type">Opportunity</div><div class="insight-title">Link velocity rising +18% MoM</div><div class="insight-detail">New referring domains accelerating; 90-day target should be revised up from 150 → 200 RDs.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">12 referring domains lost in 30 days</div><div class="insight-detail">3 from DR-70+ outlets (LiveMint, Beebom, Gadgets360) due to article archival. Re-pitch immediately.</div></div>
+    <div class="insight warning"><div class="insight-type">Warning</div><div class="insight-title">Anchor distribution skews 62% branded</div><div class="insight-detail">Target 35-50% branded + 30-40% partial-match. Brief outreach partners on "mobile sim plans" anchor.</div></div>
+    <div class="insight critical"><div class="insight-type">Critical</div><div class="insight-title">3 toxic domains linking to this page</div><div class="insight-detail">PBN-style domains detected by Linkody. Disavow within 7 days before Google spam algo penalty.</div></div>
+  </div>
+
+  <!-- Backlink Profile -->
+  <div class="row g4 mb1">
+    <div class="card" style="text-align:center"><div class="card-label">Off-Page Score</div><div class="score-ring ring-ok" style="margin:.25rem auto">68</div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Total Backlinks</div><div class="card-val">2.4M</div><div class="card-sub">Velocity: <span style="color:#166534">↑ Rising</span></div></div>
+    <div class="card" style="text-align:center"><div class="card-label">Referring Domains</div><div class="card-val">18.6K</div><div class="card-sub">+412 new · -12 lost (30d)</div></div>
+    <div class="card">
+      <div class="card-label">Link Velocity (12mo)</div>
+      <svg class="spark" viewBox="0 0 200 50" width="100%" height="50" preserveAspectRatio="none">
+        <polyline points="0,45 18,42 36,38 54,34 72,27 90,23 108,19 126,15 144,12 162,7 180,4 200,3"
+          fill="none" stroke="#003087" stroke-width="2" stroke-linejoin="round"/>
+        <polyline points="0,45 18,42 36,38 54,34 72,27 90,23 108,19 126,15 144,12 162,7 180,4 200,3 200,50 0,50"
+          fill="rgba(0,48,135,.08)" stroke="none"/>
+      </svg>
+      <div class="muted" style="font-size:.7rem;text-align:center">280 → 412 new RDs/mo</div>
+    </div>
+  </div>
+
+  <!-- Lost Links -->
+  <div class="row g2 mb1">
+    <div class="card">
+      <div class="card-label">Lost Links (30d) — Action Required</div>
+      <table>
+        <thead><tr><th>Domain</th><th>Page</th><th>Lost</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td><strong>livemint.com</strong></td><td class="muted">Jio Mobile SIM Q3 review</td><td>Apr 28</td><td class="muted">Article archived after 90d</td></tr>
+          <tr><td><strong>beebom.com</strong></td><td class="muted">5G plans comparison</td><td>May 02</td><td class="muted">Article updated; Jio link removed</td></tr>
+          <tr><td><strong>gadgets360.com</strong></td><td class="muted">Best broadband 2025</td><td>May 07</td><td class="muted">2026 edition published — re-pitch</td></tr>
+          <tr><td>medianama.com</td><td class="muted">Telecom policy weekly</td><td>May 10</td><td class="muted">URL restructure → 404</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label">Competitor Backlink Gaps</div>
+      <table>
+        <thead><tr><th>Competitor</th><th>Their RDs</th><th>Your RDs</th><th>Gap</th></tr></thead>
+        <tbody>
+          <tr><td>Airtel Xstream</td><td>14.2K</td><td>18.6K</td><td><span class="badge b-green">+4.4K ahead</span></td></tr>
+          <tr><td>Vi Fiber</td><td>8.1K</td><td>18.6K</td><td><span class="badge b-green">+10.5K ahead</span></td></tr>
+          <tr><td>BSNL Fiber</td><td>4.6K</td><td>18.6K</td><td><span class="badge b-green">+14K ahead</span></td></tr>
+          <tr><td>ACT Fibernet</td><td>3.2K</td><td>18.6K</td><td><span class="badge b-green">+15.4K ahead</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Amplification ROI -->
+  <div class="card mb1">
+    <div class="card-label">Amplification ROI by Channel</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Platform</th><th>Links earned</th><th>Traffic</th><th>Conversions</th></tr></thead>
+        <tbody>
+          <tr><td>WhatsApp Channel</td><td>1</td><td><strong>124K</strong></td><td><strong style="color:#166534">2,840</strong></td></tr>
+          <tr><td>YouTube creators</td><td>8</td><td>42.1K</td><td style="color:#166534">612</td></tr>
+          <tr><td>Press releases</td><td>42</td><td>24.6K</td><td>412</td></tr>
+          <tr><td>Instagram</td><td>6</td><td>18.4K</td><td>280</td></tr>
+          <tr><td>Twitter</td><td>22</td><td>12.6K</td><td>184</td></tr>
+          <tr><td>LinkedIn</td><td>14</td><td>8.4K</td><td>142</td></tr>
+          <tr><td>Reddit</td><td>3</td><td>2.8K</td><td>38</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Top Actions</h2></div>
+  <div id="op-actions"></div>
+</section>
+
+<script>
+// Tab switching
+function show(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Render helpers
+function badge(text, cls) {
+  return `<span class="badge ${cls}">${text}</span>`;
+}
+function kdBadge(kd) {
+  return kd === 'easy' ? badge('easy','b-green') : kd === 'medium' ? badge('medium','b-amber') : badge('hard','b-red');
+}
+function intentBadge(intent) {
+  const map = {commercial:'b-purple',transactional:'b-blue',informational:'b-teal',navigational:'b-gray'};
+  return badge(intent, map[intent] || 'b-gray');
+}
+function priorityDot(p) {
+  return `<div class="action-dot dot-${p}"></div>`;
+}
+function actions(list, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = list.map(a => `
+    <div class="action">
+      ${priorityDot(a.priority)}
+      <div>
+        <h4>${a.action}</h4>
+        <p>${a.description}</p>
+        <div class="action-meta">
+          ${badge(a.priority.toUpperCase(),'b-'+(a.priority==='high'?'red':a.priority==='med'?'amber':'gray'))}
+          ${badge('Effort: '+a.effort,'b-gray')}
+          ${badge('Impact: '+a.impact,'b-'+(a.impact==='high'?'green':a.impact==='med'?'blue':'gray'))}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// Keyword groups table
+const kwGroups = [
+  {label:'Branded variations',keywords:[
+    {keyword:'jio mobile sim plans',volume:'33,100',kd:'medium',intent:'commercial',cpc:'30'},
+    {keyword:'mobile sim jio recharge',volume:'18,200',kd:'medium',intent:'transactional',cpc:'24'},
+    {keyword:'reliance jio mobile sim',volume:'8,800',kd:'easy',intent:'navigational',cpc:'18'},
+    {keyword:'jio mobile sim new connection',volume:'5,400',kd:'easy',intent:'transactional',cpc:'34'}
+  ]},
+  {label:'Price modifier',keywords:[
+    {keyword:'mobile sim plans under 200',volume:'22,200',kd:'medium',intent:'transactional',cpc:'28'},
+    {keyword:'mobile sim plans under 500',volume:'14,800',kd:'easy',intent:'transactional',cpc:'26'},
+    {keyword:'cheapest mobile sim plan',volume:'9,900',kd:'medium',intent:'commercial',cpc:'30'},
+    {keyword:'mobile sim 399 plan',volume:'7,200',kd:'easy',intent:'transactional',cpc:'22'}
+  ]},
+  {label:'Comparison',keywords:[
+    {keyword:'mobile sim vs airtel',volume:'5,400',kd:'medium',intent:'commercial',cpc:'34'},
+    {keyword:'best mobile sim plan 2026',volume:'8,100',kd:'medium',intent:'commercial',cpc:'32'},
+    {keyword:'mobile sim comparison',volume:'2,200',kd:'easy',intent:'commercial',cpc:'24'}
+  ]},
+  {label:'Offers & deals',keywords:[
+    {keyword:'mobile sim offers today',volume:'12,100',kd:'easy',intent:'transactional',cpc:'26'},
+    {keyword:'mobile sim cashback offer',volume:'4,400',kd:'easy',intent:'transactional',cpc:'22'}
+  ]}
+];
+
+const tbody = document.getElementById('kw-rows');
+kwGroups.forEach(g => {
+  tbody.innerHTML += `<tr><td colspan="5" style="background:#f8fafc;font-weight:600;color:#003087;font-size:.75rem;padding:.4rem .65rem">${g.label}</td></tr>`;
+  g.keywords.forEach(k => {
+    tbody.innerHTML += `<tr><td>${k.keyword}</td><td>${k.volume}</td><td>${kdBadge(k.kd)}</td><td>${intentBadge(k.intent)}</td><td>₹${k.cpc}</td></tr>`;
+  });
+});
+
+// Meta variants
+const metaData = [
+  {title:'Mobile SIM plans starting ₹399 — book online | Jio',titleLen:50,desc:'Compare all mobile sim plans for home. Speeds up to 1 Gbps, free Wi-Fi router. Book online in 60 seconds.',descLen:105,score:88},
+  {title:'Best Mobile SIM plans for home | Jio (2026)',titleLen:43,desc:'Mobile SIM plans from ₹399/mo with symmetric speeds, OTT bundle, and 24/7 support. See pricing and book in minutes.',descLen:115,score:82},
+  {title:'Mobile SIM plans · ₹399 to ₹1,499 | Jio',titleLen:39,desc:'Choose your Mobile SIM plan — entry to ultra tier. Free installation, no deposit, instant activation.',descLen:135,score:76}
+];
+document.getElementById('meta-variants').innerHTML = metaData.map((m,i) => `
+  <div style="border:1px solid #e2e8f0;border-radius:.5rem;padding:.75rem;margin-bottom:.6rem;${i===0?'border-color:#003087':''}">
+    <div class="flex" style="margin-bottom:.3rem">
+      <span class="bold" style="font-size:.82rem">${i===0?'★ Recommended':'Variant '+(i+1)}</span>
+      <span class="badge ${m.score>=85?'b-green':m.score>=80?'b-blue':'b-gray'}">Score: ${m.score}</span>
+    </div>
+    <div style="color:#003087;font-size:.82rem;font-weight:500">${m.title}</div>
+    <div style="color:#166534;font-size:.78rem;margin-top:.2rem">${m.desc}</div>
+    <div class="flex mt05" style="font-size:.7rem;color:#94a3b8"><span>Title: ${m.titleLen} chars</span><span>Desc: ${m.descLen} chars</span></div>
+  </div>`).join('');
+
+// Content outline
+const outlineSections = [
+  {h2:'What is Mobile SIM?',wc:120,h3s:['A 40-50 word definition (target featured snippet)','Who it\'s for']},
+  {h2:'All Mobile SIM plans at a glance',wc:380,h3s:['₹399 starter — 30 Mbps','₹699 mid-tier — 100 Mbps','₹999 power — 300 Mbps','₹1,499 ultra — 1 Gbps']},
+  {h2:'How Mobile SIM compares',wc:320,h3s:['Speed comparison vs Airtel &amp; Vi','Cost-per-Gbps math','Bundled OTT value (₹1,200+)']},
+  {h2:'What you get with Mobile SIM',wc:280,h3s:['Symmetric upload/download speeds','Free Wi-Fi 6 router','5G priority for postpaid users']},
+  {h2:'How to get connected',wc:200,h3s:['Online booking in 60 seconds','Installation timeline (48-72h guarantee)']},
+  {h2:'Frequently asked questions',wc:240,h3s:[]}
+];
+document.getElementById('outline').innerHTML = outlineSections.map(s => `
+  <div style="margin-bottom:.6rem">
+    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem">
+      <span style="background:#003087;color:#fff;padding:.15rem .5rem;border-radius:.3rem;font-size:.7rem;font-weight:600">H2</span>
+      <span class="bold" style="font-size:.85rem">${s.h2}</span>
+      <span class="badge b-gray">${s.wc}w</span>
+    </div>
+    ${s.h3s.map(h => `<div style="margin-left:1.5rem;display:flex;align-items:center;gap:.4rem;padding:.15rem 0;font-size:.78rem;color:#475569"><span style="background:#e2e8f0;padding:.1rem .4rem;border-radius:.25rem;font-size:.65rem;font-weight:600;color:#64748b">H3</span>${h}</div>`).join('')}
+  </div>`).join('');
+
+// Topic model
+const topicModel = [
+  {topic:'Plan pricing & tiers',relevance:98,covered:true},
+  {topic:'Speed benchmarks',relevance:92,covered:true},
+  {topic:'Bundled OTT services',relevance:88,covered:true},
+  {topic:'Competitor comparison',relevance:90,covered:false},
+  {topic:'5G priority access',relevance:80,covered:true},
+  {topic:'Cost-per-Gbps analysis',relevance:78,covered:false},
+  {topic:'Coverage by city',relevance:70,covered:true},
+  {topic:'Family vs single plans',relevance:72,covered:false},
+  {topic:'Customer support & SLA',relevance:62,covered:false},
+  {topic:'Cancellation policy',relevance:55,covered:false}
+];
+document.getElementById('topic-model').innerHTML = topicModel.map(t => `
+  <div style="display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid #f1f5f9;font-size:.78rem">
+    <span style="color:${t.covered?'#22c55e':'#ef4444'};font-size:1rem">${t.covered?'✓':'✗'}</span>
+    <span style="flex:1">${t.topic}</span>
+    <span class="muted" style="font-size:.7rem">${t.relevance}%</span>
+    <div style="width:60px"><div class="prog"><div class="prog-fill ${t.covered?'green':'red'}" style="width:${t.relevance}%"></div></div></div>
+  </div>`).join('');
+
+// FAQs
+const faqData = [
+  {q:'How much do Jio Mobile SIM plans cost?',a:'Jio Mobile SIM plans start at ₹399/month for the entry tier and go up to ₹1,499 for the ultra tier with 1 Gbps speed.'},
+  {q:'Is Jio Mobile SIM available in my city?',a:'Use the coverage checker on this page or the Jio app to check availability by pincode.'},
+  {q:'Does Jio Mobile SIM include a Wi-Fi router?',a:'Yes — every plan includes a free Wi-Fi 6 router with no rental or deposit fee.'},
+  {q:'How long does Jio Mobile SIM installation take?',a:'Most installations complete within 48-72 hours. If we miss the window, installation is free.'},
+  {q:'Can I switch from Airtel to Jio Mobile SIM?',a:'Yes — port your existing connection or book a fresh Jio connection. Jio handles the transition with no service gap.'},
+  {q:'What is Jio Mobile SIM fair usage policy?',a:'All plans are truly unlimited with no daily or monthly cap.'},
+  {q:'Does Jio Mobile SIM include 5G access?',a:'Postpaid plans include priority 5G on supported devices. Prepaid plans include unlimited 5G data at no extra cost.'},
+  {q:'How do I cancel Jio Mobile SIM?',a:'Cancel anytime from the MyJio app or by calling 1800-889-9999. Refunds processed within 7 working days.'}
+];
+document.getElementById('faqs').innerHTML = faqData.map((f,i) => `
+  <div style="border-bottom:1px solid #f1f5f9;padding:.6rem 0">
+    <div style="font-weight:600;font-size:.82rem;color:#0f172a;margin-bottom:.2rem">${i+1}. ${f.q} <span class="badge b-green" style="margin-left:.3rem">Schema ✓</span></div>
+    <div class="muted">${f.a}</div>
+  </div>`).join('');
+
+// All top actions
+actions([
+  {priority:'high',action:'Add a 40-50 word definition block',description:'Lead with "mobile sim is..." in <p> immediately after H1 to steal the featured snippet.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Add FAQPage schema (6 question buckets)',description:'Structure as schema.org/Question + Answer pairs; targets PAA box real estate.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Build comparison block: mobile sim vs Airtel vs Vi',description:'Captures comparison-intent SERP. Add tabular data + ComparisonTable schema references.',effort:'1 week',impact:'high'},
+  {priority:'med',action:'Include all 5 must-have NLP terms',description:'Validity, unlimited data, 5G recharge, true unlimited, JioCinema — each in H2 or body copy.',effort:'1 day',impact:'med'},
+  {priority:'med',action:'Add Product + Offer schema with priceValidUntil',description:'Unlocks SERP price snippet; expected CTR lift 15-20%.',effort:'1 day',impact:'high'},
+  {priority:'low',action:'Add VideoObject schema for a 60-sec explainer',description:'Captures video-pack real estate competitors currently own.',effort:'1 week',impact:'med'}
+], 'kw-actions');
+
+actions([
+  {priority:'high',action:'Set up 301 redirect from legacy URL',description:'Preserve link equity from /mobile-sim-old; prevent self-cannibalisation.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Add 4-6 internal links to this page',description:'From parent hub, siblings, and topical cluster pages — reduces orphaned-page risk.',effort:'1 week',impact:'high'},
+  {priority:'high',action:'Add BreadcrumbList schema',description:'Surfaces sitelinks for branded SERPs; clarifies hierarchy for crawlers.',effort:'1 day',impact:'med'},
+  {priority:'med',action:'Create 3 child plan pages',description:'Topical depth signal; long-tail capture for prepaid/postpaid/annual queries.',effort:'1 month',impact:'med'},
+  {priority:'low',action:'Add hreflang for Hindi variant',description:'Future-proof regional rollout; non-blocking unless hi/ variant is live.',effort:'1 day',impact:'low'}
+], 'str-actions');
+
+actions([
+  {priority:'high',action:'Compress hero image to AVIF',description:'Reduces mobile LCP by ~600ms on 4G — the largest single CWV improvement available.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Add Product + Offer schema with priceValidUntil',description:'Unlocks price and rating rich snippet; expected CTR lift ~15-20%.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Add BreadcrumbList schema',description:'Surfaces sitelinks; improves CTR for branded queries by ~12%.',effort:'1 day',impact:'med'},
+  {priority:'med',action:'Add hreflang for Hindi variant',description:'Serves regional variant to Hindi-first users; critical for tier-2/tier-3.',effort:'1 day',impact:'med'},
+  {priority:'low',action:'Add FAQPage schema',description:'FAQ rich result in SERP — lower priority unless FAQ traffic is a primary KPI.',effort:'1 day',impact:'low'}
+], 'tech-actions');
+
+actions([
+  {priority:'high',action:'Add "vs Airtel / vs Vi" comparison section',description:'Biggest gap vs top-ranking pages. Lifts content score by ~12 points.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Add the 4 missing must-have NLP terms',description:'"True unlimited", "validity", "5G recharge", "JioCinema" at recommended frequency.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Expand FAQ to 8 questions',description:'Current 4 → 8. Add 4 PAA-aligned questions and FAQPage schema.',effort:'1 day',impact:'high'},
+  {priority:'med',action:'Shorten avg sentence length from 24 to 16 words',description:'Brings reading grade from 11 to 8 — matches All India audience.',effort:'1 day',impact:'med'},
+  {priority:'low',action:'Add Hindi-language CTA toggle',description:'Tier-2/3 audience signal; non-blocking for launch.',effort:'1 week',impact:'low'}
+], 'cnt-actions');
+
+actions([
+  {priority:'high',action:'Disavow 3 PBN-style toxic links via GSC',description:'Submit disavow file to GSC immediately — prevents spam algo penalty.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Pitch 5 HARO/Connectively queries this week',description:'Forbes India, ET, LiveMint queries open — high-DA dofollow targets.',effort:'1 week',impact:'high'},
+  {priority:'high',action:'Add author byline with credentials + LinkedIn',description:'Lifts Expertise EEAT signal from 74 to ~85; minimal effort.',effort:'1 day',impact:'high'},
+  {priority:'med',action:'Add 4-6 customer story testimonials',description:'Lifts Experience EEAT from 62 to ~80.',effort:'1 week',impact:'med'},
+  {priority:'low',action:'Add TRAI compliance badge in footer',description:'Reinforces Trustworthiness — minor but visible signal.',effort:'1 day',impact:'low'}
+], 'auth-actions');
+
+actions([
+  {priority:'high',action:'Set up backlink monitoring stack',description:'Ahrefs Alerts + Linkody + Monitor Backlinks. No monitoring = no defense.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Pitch all 14 active HARO queries this week',description:'Forbes India, ET, LiveMint, Bloomberg, YourStory — tight deadlines, high-DA dofollow.',effort:'1 week',impact:'high'},
+  {priority:'high',action:'Sign 3 tier-1 YouTube creators',description:'Geeky Ranjit / Trakin Tech — highest topic-fit + audience overlap.',effort:'1 week',impact:'high'},
+  {priority:'high',action:'Localize 3 email outreach templates',description:'Indian journalists respond 2.4× better to TRAI-data references vs generic templates.',effort:'1 day',impact:'high'},
+  {priority:'med',action:'Set up Mention + BrandMentions tracking',description:'Daily sentiment digest; auto-Slack on volume spikes.',effort:'1 day',impact:'med'},
+  {priority:'low',action:'Audit Hunter.io email coverage for 32 prospects',description:'Verify deliverability before sending; reduces bounce rate.',effort:'1 day',impact:'low'}
+], 'lnch-actions');
+
+actions([
+  {priority:'high',action:'Disavow 3 toxic domains via GSC',description:'PBN-style domains flagged by Linkody. Submit disavow within 7 days.',effort:'1 day',impact:'high'},
+  {priority:'high',action:'Re-pitch 3 high-DR outlets that lost coverage',description:'LiveMint, Beebom, Gadgets360 — restoration pitches with refreshed angles.',effort:'1 week',impact:'high'},
+  {priority:'high',action:'Pitch all 14 active HARO queries',description:'Forbes, ET, LiveMint, YourStory — tight deadlines, high-DA dofollow.',effort:'1 week',impact:'high'},
+  {priority:'med',action:'Rebalance anchor distribution toward partial-match',description:'Brief partners on "mobile sim plans" and similar anchors. Target 30-40% partial.',effort:'1 month',impact:'high'},
+  {priority:'med',action:'Set up Linkody alerts for top 10 competitor URLs',description:'Get notified when competitors lose RDs — easy steal opportunities.',effort:'1 day',impact:'med'},
+  {priority:'low',action:'Quarterly toxic-link disavow audit',description:'Schedule recurring 90-day review with auto-export from Monitor Backlinks.',effort:'1 day',impact:'low'}
+], 'op-actions');
+</script>
+</body>
+</html>
